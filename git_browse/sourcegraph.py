@@ -31,7 +31,7 @@ class SourcegraphHost(typedefs.Host):
         host = git_config.url_regex_match.group("host")
         try:
             user = git_config.url_regex_match.group("user")
-            repository = "%s/%s" % (user, repository)
+            repository = (user, repository) % "%s/%s"
         except IndexError:
             pass
         return SourcegraphHost(git_config, host, repository)
